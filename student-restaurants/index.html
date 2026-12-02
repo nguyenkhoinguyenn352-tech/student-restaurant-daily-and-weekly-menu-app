@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Restaurants & Menus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div>
+            <h1>Student Restaurants</h1>
+            <p class="subtitle">Daily & Weekly Menus Explorer</p>
+        </div>
+        <div class="user-controls">
+            <span id="user-greeting" class="user-greeting">Guest</span>
+            <button type="button" id="open-profile-btn" class="btn btn-secondary">Account</button>
+        </div>
+    </div>
+</header>
+
+<main class="container main-layout">
+    <section class="filters-bar" aria-label="Filter restaurants">
+        <div class="filter-group">
+            <label for="search-input">Search</label>
+            <input type="search" id="search-input" placeholder="Search by restaurant name...">
+        </div>
+        <div class="filter-group">
+            <label for="city-select">City</label>
+            <select id="city-select">
+                <option value="all">All Cities</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="provider-select">Provider / Cuisine</label>
+            <select id="provider-select">
+                <option value="all">All Providers</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="button" id="nearest-btn" class="btn btn-outline">Find Nearest</button>
+            <button type="button" id="favorites-only-btn" class="btn btn-outline">Favorites Only</button>
+        </div>
+    </section>
+
+    <p id="status-message" class="status-message" role="status">Loading restaurants...</p>
+
+    <div class="content-grid">
+        <section class="restaurant-list-section" aria-label="Restaurant list">
+            <h2>Restaurants</h2>
+            <div id="restaurant-list" class="restaurant-list"></div>
+        </section>
+
+        <section class="menu-viewer-section" aria-label="Selected restaurant menu">
+            <div id="restaurant-detail-header" class="detail-header">
+                <h2 id="selected-name">Select a restaurant</h2>
+                <p id="selected-meta" class="meta-text">Click any restaurant card to view its daily or weekly menu.</p>
+            </div>
+
+            <div class="menu-tabs" role="tablist">
+                <button type="button" id="tab-daily" class="tab-btn active" role="tab" aria-selected="true">Daily Menu</button>
+                <button type="button" id="tab-weekly" class="tab-btn" role="tab" aria-selected="false">Weekly Menu</button>
+            </div>
+
+            <div id="menu-content" class="menu-content">
+                <p class="empty-state">No restaurant selected yet.</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<dialog id="profile-dialog" class="modal">
+    <form id="profile-form" method="dialog" class="modal-form">
+        <div class="modal-header">
+            <h2>User Profile</h2>
+            <button type="button" id="close-profile-btn" class="icon-btn" aria-label="Close modal">×</button>
+        </div>
+        <div class="form-field">
+            <label for="username-input">Display Name</label>
+            <input type="text" id="username-input" required placeholder="Enter your name">
+        </div>
+        <div class="form-field">
+            <label for="email-input">Student Email</label>
+            <input type="email" id="email-input" required placeholder="name@metropolia.fi">
+        </div>
+        <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+    </form>
+</dialog>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>Web Development Personal Assignment • Built with Vanilla JavaScript & CSS</p>
+    </div>
+</footer>
+</body>
+</html>
